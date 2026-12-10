@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import ExtractorCard from '../components/ExtractorCard.astro';
+import ResultCard from '../components/ResultCard.astro';
+import DownloadQueue from '../components/DownloadQueue.astro';
+import CapabilityStrip from '../components/CapabilityStrip.astro';
+import ModalsAndFooter from '../components/ModalsAndFooter.astro';
+---
+
+<Layout title="PinGlass — Pinterest Video, Image & GIF Downloader">
+  <Navbar />
+
+  <main
+    id="top"
+    class="flex-1 w-full max-w-5xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg justify-center"
+  >
+    <ExtractorCard />
+    <ResultCard />
+    <DownloadQueue />
+    <CapabilityStrip />
+  </main>
+
+  <ModalsAndFooter />
+</Layout>
+
+<script>
+  import { initPinGlassClient } from '../client/pinGlassController';
+  initPinGlassClient();
+</script>

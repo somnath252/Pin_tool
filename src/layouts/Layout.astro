@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { BACKDROP_IMAGE_PATH } from '../shared/showcase';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'PinGlass — Pinterest Video, Image & GIF Downloader',
+  description = 'Save original-quality Pinterest MP4 videos, HD cover images, animated GIFs, and multi-pin public board ZIP archives directly in your browser.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..700&family=Instrument+Sans:wght@400..700&family=Spline+Sans+Mono:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+    <div class="relative min-h-screen w-full overflow-x-hidden flex flex-col">
+      <!-- Atmospheric Rose-Blush Glass Backdrop -->
+      <div class="fixed inset-0 -z-10 pointer-events-none">
+        <img
+          src={BACKDROP_IMAGE_PATH}
+          alt=""
+          aria-hidden="true"
+          class="w-full h-full object-cover object-center"
+        />
+        <div class="absolute inset-0 bg-light-surface/40 backdrop-blur-sm"></div>
+      </div>
+
+      <slot />
+    </div>
+  </body>
+</html>

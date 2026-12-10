@@ -1,0 +1,30 @@
+---
+---
+
+<section
+  id="download-queue-section"
+  aria-labelledby="queue-heading"
+  hidden
+  class="rounded-xl bg-light-surface-container-lowest/80 backdrop-blur-xl border border-light-surface-container-lowest/95 shadow-lg shadow-light-primary/10 p-gutter-lg flex flex-col gap-gutter-md"
+>
+  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+    <div class="flex flex-col">
+      <h2 id="queue-heading" class="font-headline text-title-lg text-light-on-surface">
+        Active Transfers &amp; Browser ZIP Queue
+      </h2>
+      <span class="font-body text-body-md text-light-on-surface-variant">
+        Multi-segment Range streaming &amp; zero-disk fflate ZIP assembly
+      </span>
+    </div>
+    <button
+      id="clear-queue-btn"
+      type="button"
+      class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface border border-light-outline-variant/60 transition duration-150 ease-out cursor-pointer"
+    >
+      <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">delete_sweep</span>
+      <span class="font-body text-label-md">Clear Completed</span>
+    </button>
+  </div>
+
+  <div id="download-queue-list" class="flex flex-col gap-gutter-sm"></div>
+</section>

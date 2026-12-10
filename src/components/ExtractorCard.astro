@@ -1,0 +1,133 @@
+---
+import { SHOWCASE_PINS } from '../shared/showcase';
+---
+
+<section
+  aria-labelledby="hero-heading"
+  class="rounded-xl bg-light-surface-container-lowest/75 backdrop-blur-xl border border-light-surface-container-lowest/90 shadow-xl shadow-light-primary/10 p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg"
+>
+  <div class="flex flex-col items-center text-center gap-gutter-sm max-w-2xl mx-auto">
+    <h1
+      id="hero-heading"
+      class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"
+    >
+      Save Pinterest Videos, Images &amp; GIFs
+    </h1>
+    <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+      Paste any public Pin link below to extract original-quality MP4 video, HD cover images,
+      animated GIFs, or multi-pin board ZIP archives in seconds.
+    </p>
+  </div>
+
+  <!-- URL Input Form -->
+  <form id="pin-form" novalidate class="flex flex-col gap-gutter-md max-w-3xl w-full mx-auto">
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm p-2 rounded-xl sm:rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant/80 shadow-lg shadow-light-primary/5 focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition duration-150 ease-out">
+      <div class="relative flex-1 flex items-center min-w-0">
+        <span
+          aria-hidden="true"
+          class="material-symbols-outlined absolute left-4 text-light-primary text-title-lg pointer-events-none"
+        >
+          link
+        </span>
+        <label for="pin-url-input" class="sr-only">Pinterest Pin URL</label>
+        <input
+          id="pin-url-input"
+          type="text"
+          inputmode="url"
+          autocomplete="off"
+          spellcheck="false"
+          value={SHOWCASE_PINS.video.sampleUrl}
+          placeholder="https://www.pinterest.com/pin/... or https://pin.it/..."
+          class="w-full pl-12 pr-12 py-3 rounded-full bg-transparent border-0 text-light-on-surface font-mono text-mono-md placeholder:text-light-on-surface-variant/70 focus:outline-none"
+        />
+        <button
+          id="clear-url-btn"
+          type="button"
+          aria-label="Clear URL input"
+          class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface transition duration-150 ease-out cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs sm:pr-1">
+        <button
+          id="paste-btn"
+          type="button"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-gutter-xs px-4 py-3 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface border border-light-outline-variant/60 transition duration-150 ease-out whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">
+            content_paste
+          </span>
+          <span class="font-body text-label-lg">Paste</span>
+        </button>
+        <button
+          id="fetch-btn"
+          type="submit"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-gutter-sm px-5 sm:px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary shadow-lg shadow-light-primary/25 hover:bg-light-primary-container active:scale-95 transition duration-150 ease-out whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+        >
+          <span id="fetch-btn-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+          <span id="fetch-btn-label" class="font-body text-label-lg">Fetch Pin</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Inline Error / SSRF Guard Alert (Hidden unless active) -->
+    <div
+      id="error-banner"
+      role="alert"
+      hidden
+      class="flex items-start gap-3 px-4 py-3 rounded-lg bg-light-error-container/90 border border-light-error/30 text-light-on-error-container"
+    >
+      <span class="material-symbols-outlined text-title-lg text-light-error shrink-0 mt-0.5" aria-hidden="true">
+        gpp_maybe
+      </span>
+      <div class="flex flex-col gap-0.5 min-w-0">
+        <span id="error-message" class="font-body text-label-lg"></span>
+        <span id="error-meta" class="font-mono text-mono-sm opacity-85"></span>
+      </div>
+    </div>
+
+    <!-- Quick Try Chips + Validation Message -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-2">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="font-body text-label-md text-light-on-surface-variant">Try sample:</span>
+        <button
+          type="button"
+          data-sample="video"
+          class="sample-chip inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-lowest/80 border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container-lowest hover:border-light-primary/50 transition duration-150 ease-out whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">play_circle</span>
+          <span class="font-body text-label-md">Video Pin</span>
+        </button>
+        <button
+          type="button"
+          data-sample="image"
+          class="sample-chip inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-lowest/80 border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container-lowest hover:border-light-primary/50 transition duration-150 ease-out whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">photo_camera</span>
+          <span class="font-body text-label-md">HD Image</span>
+        </button>
+        <button
+          type="button"
+          data-sample="gif"
+          class="sample-chip inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-lowest/80 border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container-lowest hover:border-light-primary/50 transition duration-150 ease-out whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">animation</span>
+          <span class="font-body text-label-md">Animated GIF</span>
+        </button>
+        <button
+          type="button"
+          data-sample="board"
+          class="sample-chip inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-lowest/80 border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container-lowest hover:border-light-primary/50 transition duration-150 ease-out whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">folder_zip</span>
+          <span class="font-body text-label-md">Public Board (4)</span>
+        </button>
+      </div>
+      <span id="status-feedback" class="font-body text-label-md text-light-on-surface-variant">
+        Supports pinterest.com &amp; pin.it links
+      </span>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,163 @@
+---
+---
+
+<!-- Minimal Footer -->
+<footer class="w-full max-w-5xl mx-auto px-page-margin pb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-sm text-light-on-surface-variant">
+  <span class="font-body text-label-md">PinGlass — Public Pinterest Media Utility</span>
+  <div class="flex flex-wrap items-center gap-gutter-md">
+    <button
+      id="open-dmca-btn"
+      type="button"
+      class="font-body text-label-md text-light-primary hover:underline cursor-pointer"
+    >
+      DMCA Notice
+    </button>
+    <a href="/llms.txt" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm hover:text-light-primary">
+      /llms.txt
+    </a>
+    <span class="font-body text-label-md">Respect creator rights when saving media</span>
+  </div>
+</footer>
+
+<!-- Full-Resolution Media Preview Dialog -->
+<dialog
+  id="preview-dialog"
+  aria-labelledby="preview-dialog-title"
+  class="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-2xl p-0 text-light-on-surface overflow-hidden"
+>
+  <div class="flex items-center justify-between gap-gutter-md px-5 py-4 border-b border-light-outline-variant/50">
+    <div class="flex flex-col min-w-0">
+      <h3 id="preview-dialog-title" class="font-headline text-title-lg text-light-on-surface truncate">
+        Pin Media Preview
+      </h3>
+      <span id="preview-dialog-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
+    </div>
+    <button
+      id="close-preview-dialog"
+      type="button"
+      aria-label="Close media preview"
+      class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface cursor-pointer shrink-0"
+    >
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+    </button>
+  </div>
+  <div class="p-4 bg-light-surface-container-low/60 flex items-center justify-center">
+    <img
+      id="preview-dialog-img"
+      src=""
+      alt="Full resolution preview"
+      referrerpolicy="no-referrer"
+      class="max-h-[62vh] w-auto rounded-lg object-contain shadow-md"
+    />
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-5 py-4 border-t border-light-outline-variant/50">
+    <span id="preview-dialog-url" class="font-mono text-mono-sm text-light-on-surface-variant truncate max-w-xs sm:max-w-sm"></span>
+    <button
+      id="preview-dialog-download"
+      type="button"
+      class="inline-flex items-center gap-gutter-xs px-5 py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition duration-150 ease-out cursor-pointer"
+    >
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+      <span id="preview-dialog-download-label" class="font-body text-label-lg">Download</span>
+    </button>
+  </div>
+</dialog>
+
+<!-- DMCA Takedown Notice Dialog (Zero-Disk Legal Hygiene) -->
+<dialog
+  id="dmca-dialog"
+  aria-labelledby="dmca-dialog-title"
+  class="m-auto w-[calc(100%-2rem)] max-w-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-2xl p-0 text-light-on-surface overflow-hidden"
+>
+  <div class="flex items-center justify-between gap-gutter-md px-6 py-4 border-b border-light-outline-variant/50">
+    <div class="flex flex-col">
+      <h3 id="dmca-dialog-title" class="font-headline text-headline-md text-light-on-surface">
+        DMCA &amp; Creator Takedown Notice
+      </h3>
+      <span class="font-body text-body-md text-light-on-surface-variant">
+        PinGlass stores zero user media on disk. Submit a URL to blocklist extraction.
+      </span>
+    </div>
+    <button
+      id="close-dmca-dialog"
+      type="button"
+      aria-label="Close DMCA notice modal"
+      class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface cursor-pointer shrink-0"
+    >
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <form id="dmca-form" class="p-6 flex flex-col gap-gutter-md">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+      <div class="flex flex-col gap-1">
+        <label for="dmca-name" class="font-body text-label-md text-light-on-surface">Full Name or Organization</label>
+        <input
+          id="dmca-name"
+          type="text"
+          required
+          placeholder="Jane Doe / Studio Name"
+          class="px-3.5 py-2.5 rounded-lg bg-light-surface-container-low/50 border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:border-light-primary"
+        />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="dmca-email" class="font-body text-label-md text-light-on-surface">Contact Email</label>
+        <input
+          id="dmca-email"
+          type="email"
+          required
+          placeholder="rights@studio.com"
+          class="px-3.5 py-2.5 rounded-lg bg-light-surface-container-low/50 border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:border-light-primary"
+        />
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="dmca-url" class="font-body text-label-md text-light-on-surface">Pin or Board URL to Blocklist</label>
+      <input
+        id="dmca-url"
+        type="url"
+        required
+        placeholder="https://www.pinterest.com/pin/..."
+        class="px-3.5 py-2.5 rounded-lg bg-light-surface-container-low/50 border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="dmca-desc" class="font-body text-label-md text-light-on-surface">Work Identification</label>
+      <textarea
+        id="dmca-desc"
+        rows="3"
+        required
+        placeholder="Describe the original copyrighted work and ownership authorization..."
+        class="px-3.5 py-2.5 rounded-lg bg-light-surface-container-low/50 border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:border-light-primary"
+      ></textarea>
+    </div>
+
+    <label class="flex items-start gap-2.5 cursor-pointer">
+      <input id="dmca-good-faith" type="checkbox" class="mt-1 accent-light-primary" />
+      <span class="font-body text-label-md text-light-on-surface-variant">
+        I have a good-faith belief that the material is not authorized by the copyright owner or law, and this notice is accurate.
+      </span>
+    </label>
+
+    <div id="dmca-feedback" role="status" hidden class="p-3 rounded-lg text-body-md"></div>
+
+    <div class="flex justify-end gap-gutter-sm pt-2">
+      <button
+        id="cancel-dmca-btn"
+        type="button"
+        class="px-4 py-2.5 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-body text-label-lg cursor-pointer"
+      >
+        Cancel
+      </button>
+      <button
+        id="submit-dmca-btn"
+        type="submit"
+        class="px-5 py-2.5 rounded-full bg-light-primary hover:bg-light-primary-container text-light-on-primary font-body text-label-lg shadow-md shadow-light-primary/20 cursor-pointer"
+      >
+        Submit DMCA Notice
+      </button>
+    </div>
+  </form>
+</dialog>

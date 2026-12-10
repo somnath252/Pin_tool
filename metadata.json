@@ -1,0 +1,6 @@
+{
+  "name": "PinGlass",
+  "description": "High-speed Pinterest video, HD image, GIF, and public board extractor with zero-disk browser ZIP assembly, multi-segment download queue, and HMAC-signed SSRF-safe streaming.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

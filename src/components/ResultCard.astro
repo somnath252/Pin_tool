@@ -1,0 +1,233 @@
+---
+import { SHOWCASE_PINS } from '../shared/showcase';
+import { formatBytes } from '../shared/parsers';
+
+const initial = SHOWCASE_PINS.video;
+---
+
+<section
+  aria-labelledby="result-title"
+  class="rounded-xl bg-light-surface-container-lowest/80 backdrop-blur-xl border border-light-surface-container-lowest/95 shadow-xl shadow-light-primary/10 p-gutter-lg sm:p-gutter-xl"
+>
+  <!-- Single-Pin 12-Column Split View -->
+  <div id="single-pin-view" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+    <!-- Left: Pin Media Preview -->
+    <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+      <div class="relative overflow-hidden rounded-lg bg-light-surface-container-low border border-light-outline-variant/40 aspect-[3/4] max-h-96 w-full">
+        <img
+          id="preview-img"
+          src={initial.thumbnailAsset}
+          alt={initial.title}
+          referrerpolicy="no-referrer"
+          class="w-full h-full object-cover"
+        />
+        <!-- Subtle Top & Bottom Scrims for Media Badges -->
+        <div class="absolute inset-x-0 top-0 p-3 flex items-center justify-between gap-gutter-sm bg-gradient-to-b from-light-on-surface/50 to-transparent">
+          <span
+            id="preview-badge"
+            class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface-container-lowest/90 backdrop-blur-md text-light-on-surface"
+          >
+            <span
+              id="preview-badge-icon"
+              class="material-symbols-outlined text-body-lg text-light-primary"
+              style="font-variation-settings: 'FILL' 1;"
+              aria-hidden="true"
+            >
+              videocam
+            </span>
+            <span id="preview-badge-text" class="font-mono text-mono-sm tabular-nums">0:28 • 1080p</span>
+          </span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary">
+            <span id="preview-ext-badge" class="font-mono text-mono-sm">MP4</span>
+          </span>
+        </div>
+
+        <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-light-on-surface/90 via-light-on-surface/70 to-transparent flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col px-2.5 py-1 rounded-md bg-light-on-surface/70 backdrop-blur-sm min-w-0">
+            <span id="preview-creator" class="font-body text-label-lg text-light-surface-container-lowest truncate">
+              {initial.creator}
+            </span>
+            <span id="preview-board" class="font-body text-label-md text-light-surface-container-low truncate">
+              {initial.boardName}
+            </span>
+          </div>
+          <button
+            id="preview-modal-trigger"
+            type="button"
+            aria-label="Preview Pin media"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/90 text-light-primary hover:scale-105 transition duration-150 ease-out shrink-0 cursor-pointer"
+          >
+            <span
+              class="material-symbols-outlined text-headline-md"
+              style="font-variation-settings: 'FILL' 1;"
+              aria-hidden="true"
+            >
+              play_arrow
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Format Selector & One-Click Download Rows -->
+    <div class="md:col-span-7 flex flex-col justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h2 id="result-title" class="font-headline text-headline-md text-light-on-surface">
+              {initial.title}
+            </h2>
+            <p id="result-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+              Pin ID {initial.pinId} • 1080 × 1920 • Ready to save
+            </p>
+          </div>
+          <span
+            id="result-status-pill"
+            class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant/50 shrink-0"
+          >
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+            <span id="result-status-text" class="font-body text-label-md">Extracted</span>
+          </span>
+        </div>
+
+        <!-- Optional HLS-Only ffmpeg Remux Helper -->
+        <div
+          id="hls-helper-box"
+          hidden
+          class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/70 flex flex-col gap-2"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-body text-label-md text-light-primary">
+              HLS-only stream (.m3u8) — lossless MP4 remux command
+            </span>
+            <button
+              id="copy-ffmpeg-btn"
+              type="button"
+              class="font-body text-label-md text-light-on-surface underline hover:no-underline cursor-pointer"
+            >
+              Copy ffmpeg
+            </button>
+          </div>
+          <code id="hls-ffmpeg-cmd" class="font-mono text-mono-sm text-light-on-surface break-all"></code>
+        </div>
+
+        <!-- Download Format Options (Hydrated live by controller) -->
+        <div id="download-options" class="flex flex-col gap-gutter-sm">
+          {initial.items.map((item, idx) => (
+            <div
+              class={`flex flex-wrap items-center justify-between gap-gutter-md p-gutter-md rounded-lg transition duration-150 ease-out ${
+                idx === 0
+                  ? 'bg-light-surface-container-low/80 border border-light-primary/30 hover:border-light-primary/60'
+                  : 'bg-light-surface-container-lowest/75 border border-light-outline-variant/60 hover:border-light-primary/40'
+              }`}
+            >
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span
+                  class={`inline-flex items-center justify-center w-10 h-10 rounded-full shrink-0 ${
+                    idx === 0
+                      ? 'bg-light-primary text-light-on-primary'
+                      : 'bg-light-surface-container text-light-primary'
+                  }`}
+                >
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">
+                    {item.type === 'video' ? (idx === 0 ? 'movie' : 'hd') : item.type === 'gif' ? 'gif_box' : 'image'}
+                  </span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-body text-title-md text-light-on-surface truncate">{item.label}</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    {item.ext.toUpperCase()} • {item.width} × {item.height} • {formatBytes(item.approx_bytes)}
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-download-index={String(idx)}
+                class={`download-action inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-full active:scale-95 transition duration-150 ease-out whitespace-nowrap shrink-0 cursor-pointer ${
+                  idx === 0
+                    ? 'bg-light-primary text-light-on-primary shadow-md shadow-light-primary/20 hover:bg-light-primary-container'
+                    : 'bg-light-surface-container-lowest border border-light-outline-variant/80 text-light-on-surface hover:bg-light-surface-container-low'
+                }`}
+              >
+                <span
+                  class={`material-symbols-outlined text-title-md ${idx === 0 ? '' : 'text-light-primary'}`}
+                  aria-hidden="true"
+                >
+                  download
+                </span>
+                <span class="font-body text-label-lg">
+                  {idx === 0 ? `Download ${item.ext.toUpperCase()}` : `Save ${item.ext.toUpperCase()}`}
+                </span>
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Result Footer Utility Row -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/50">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button
+            id="copy-direct-btn"
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition duration-150 ease-out cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">content_copy</span>
+            <span id="copy-direct-label" class="font-body text-label-md">Copy Direct Stream URL</span>
+          </button>
+          <button
+            id="bundle-single-zip-btn"
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition duration-150 ease-out cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">folder_zip</span>
+            <span class="font-body text-label-md">Bundle All (.zip)</span>
+          </button>
+        </div>
+        <span class="font-body text-label-md text-light-on-surface-variant">
+          Direct browser save • No sign-up
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Public Board Multi-Pin Batch Picker View (Shown when a Public Board is extracted) -->
+  <div id="board-batch-view" hidden class="flex flex-col gap-gutter-lg">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant/50">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="board-title" class="font-headline text-headline-md text-light-on-surface">
+          Architectural Light &amp; Craft Study
+        </h2>
+        <p id="board-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+          @atelier_clay • 4 public pins • Zero-disk fflate ZIP
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button
+          id="board-select-toggle"
+          type="button"
+          class="inline-flex items-center gap-gutter-xs px-4 py-2.5 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface border border-light-outline-variant/60 transition duration-150 ease-out cursor-pointer"
+        >
+          <span class="font-body text-label-md">Clear Selection</span>
+        </button>
+        <button
+          id="board-download-zip-btn"
+          type="button"
+          class="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary shadow-md shadow-light-primary/20 hover:bg-light-primary-container active:scale-95 transition duration-150 ease-out cursor-pointer disabled:opacity-50"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_zip</span>
+          <span id="board-download-zip-label" class="font-body text-label-lg">Download ZIP (4 files)</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="board-pin-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md"></div>
+
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/50 text-light-on-surface-variant">
+      <span id="board-selection-summary" class="font-mono text-mono-sm tabular-nums">
+        4 of 4 selected • Max 50 pins per browser ZIP
+      </span>
+      <span class="font-body text-label-md">0 MB server disk • Assembled client-side via fflate</span>
+    </div>
+  </div>
+</section>
